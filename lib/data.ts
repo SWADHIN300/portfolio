@@ -39,6 +39,14 @@ export const defaultProjects: Project[] = [
         githubUrl: "https://github.com/SWADHIN300/ApeX",
         imageUrl: "/projects/apex.png",
     },
+    {
+        title: "OwneX",
+        description:
+            "A blockchain platform for decentralized identity, organization-wide role-based access control, and NFT-backed asset ownership with a tamper-evident audit trail.",
+        tech: ["Solidity", "Hardhat", "Next.js", "TypeScript", "SIWE", "ethers", "Supabase"],
+        liveUrl: "https://ownex-platform.vercel.app/",
+        githubUrl: "https://github.com/SWADHIN300/owneX",
+    },
        {
         title: "Coin Tracking",
         description:
@@ -56,14 +64,6 @@ export const defaultProjects: Project[] = [
         liveUrl: null,
         githubUrl: "https://github.com/SWADHIN300/LinuxForge",
         imageUrl: "/projects/linuxforge.png",
-    },
-    {
-        title: "OwneX",
-        description:
-            "A blockchain platform for decentralized identity, organization-wide role-based access control, and NFT-backed asset ownership with a tamper-evident audit trail.",
-        tech: ["Solidity", "Hardhat", "Next.js", "TypeScript", "SIWE", "ethers", "Supabase"],
-        liveUrl: "https://ownex-platform.vercel.app/",
-        githubUrl: "https://github.com/SWADHIN300/owneX",
     },
  
     {
