@@ -53,9 +53,17 @@ export const defaultProjects: Project[] = [
         description:
             "A minimal Linux distribution builder written in C with a modern web dashboard. Create custom ISO images with selected packages and configurations.",
         tech: ["C", "JavaScript", "Makefile", "Shell", "Vercel", "Node.js"],
-        liveUrl: "https://linux-forge-mu.vercel.app",
+        liveUrl: null,
         githubUrl: "https://github.com/SWADHIN300/LinuxForge",
         imageUrl: "/projects/linuxforge.png",
+    },
+    {
+        title: "OwneX",
+        description:
+            "A blockchain platform for decentralized identity, organization-wide role-based access control, and NFT-backed asset ownership with a tamper-evident audit trail.",
+        tech: ["Solidity", "Hardhat", "Next.js", "TypeScript", "SIWE", "ethers", "Supabase"],
+        liveUrl: "https://ownex-platform.vercel.app/",
+        githubUrl: "https://github.com/SWADHIN300/owneX",
     },
  
     {
