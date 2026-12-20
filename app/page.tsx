@@ -1592,7 +1592,6 @@ const DOCK_ITEMS = [
     { id: "about",      label: "Profile",      Icon: CircleUser,   isLink: false, href: "" },
     { id: "experience", label: "Work",         Icon: Briefcase,    isLink: false, href: "" },
     { id: "projects",   label: "Projects",     Icon: Code2,        isLink: false, href: "", maximizable: false },
-    { id: "blogs",      label: "Blogs",        Icon: BookOpen,     isLink: false, href: "" },
     { id: "contact",    label: "Contact",      Icon: Mail,         isLink: false, href: "" },
     { id: "resume",     label: "CV",           Icon: ScrollText,   isLink: true,  href: RESUME_URL },
     { id: "terminal",   label: "Terminal",     Icon: TerminalIcon, isLink: false, href: "" },
