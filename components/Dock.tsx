@@ -19,6 +19,7 @@ import "./Dock.css";
 export type DockItemData = {
     icon: ReactNode;
     label: string;
+    href?: string;
     onClick?: () => void;
     className?: string;
     isDivider?: boolean;
@@ -38,6 +39,7 @@ type DockProps = {
 function DockItem({
     children,
     className = "",
+    href,
     onClick,
     mouseX,
     spring,
@@ -48,6 +50,7 @@ function DockItem({
 }: {
     children: ReactNode;
     className?: string;
+    href?: string;
     onClick?: () => void;
     mouseX: MotionValue<number>;
     spring: SpringOptions;
@@ -56,7 +59,7 @@ function DockItem({
     baseItemSize: number;
     label: string;
 }) {
-    const ref = useRef<HTMLDivElement>(null);
+    const ref = useRef<HTMLDivElement | HTMLAnchorElement>(null);
 
     const mouseDistance = useTransform(mouseX, (val) => {
         const rect = ref.current?.getBoundingClientRect() ?? { x: 0, width: baseItemSize };
@@ -77,9 +80,26 @@ function DockItem({
         }
     };
 
+    if (href) {
+        return (
+            <motion.a
+                ref={(element) => { ref.current = element; }}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ width: size, height: size }}
+                className={`dock-item ${className}`}
+                aria-label={label}
+            >
+                {children}
+                <span className="dock-label" role="tooltip">{label}</span>
+            </motion.a>
+        );
+    }
+
     return (
         <motion.div
-            ref={ref}
+            ref={(element) => { ref.current = element; }}
             style={{ width: size, height: size }}
             onClick={onClick}
             className={`dock-item ${className}`}
@@ -140,6 +160,7 @@ export default function Dock({
                     ) : (
                         <DockItem
                             key={index}
+                            href={item.href}
                             onClick={item.onClick}
                             className={item.className}
                             mouseX={mouseX}

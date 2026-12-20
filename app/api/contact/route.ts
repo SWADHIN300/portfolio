@@ -42,8 +42,6 @@ export async function POST(req: NextRequest) {
             },
         });
 
-        await transporter.verify();
-
         // Email to you (the portfolio owner)
         await transporter.sendMail({
             from: `"Portfolio Contact" <${gmailUser}>`,
@@ -68,12 +66,14 @@ export async function POST(req: NextRequest) {
             `,
         });
 
-        // Auto-reply to the sender
-        await transporter.sendMail({
-            from: `"Swadhin" <${gmailUser}>`,
-            to: email,
-            subject: "Thanks for reaching out!",
-            html: `
+        // The owner notification is the important delivery. A failed auto-reply
+        // should not tell the sender that their message was lost.
+        try {
+            await transporter.sendMail({
+                from: `"Swadhin" <${gmailUser}>`,
+                to: email,
+                subject: "Thanks for reaching out!",
+                html: `
                 <div style="font-family: monospace; background: #000; color: #fff; padding: 32px; max-width: 600px; margin: 0 auto;">
                     <h2 style="font-size: 1.1rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px;">
                         Hey ${fullName},
@@ -89,7 +89,10 @@ export async function POST(req: NextRequest) {
                     </p>
                 </div>
             `,
-        });
+            });
+        } catch (err) {
+            console.error("Contact form auto-reply error:", err);
+        }
 
         return NextResponse.json({ success: true });
     } catch (err) {

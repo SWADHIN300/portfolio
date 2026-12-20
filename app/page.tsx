@@ -1515,14 +1515,14 @@ function ContactContent() {
                 body: JSON.stringify({ fullName: form.name, email: form.email, message: form.message }),
             });
             const data = await res.json();
-            if (data.success) {
+            if (res.ok && data.success) {
                 setStatus("success"); setForm({ name: "", email: "", message: "" });
                 setTimeout(() => setStatus("idle"), 5000);
             } else {
-                throw new Error(data.error || "failed");
+                throw new Error(data.error || "Your message could not be sent.");
             }
-        } catch {
-            setErrMsg("Failed — email me directly: swadhinraha81@gmail.com");
+        } catch (error) {
+            setErrMsg(error instanceof Error ? error.message : "Your message could not be sent.");
             setStatus("error");
         }
     };
@@ -1545,7 +1545,16 @@ function ContactContent() {
                 {status === "error" && (
                     <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mini-card" style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 10, borderColor: "var(--danger-border)", background: "var(--danger-bg)" }}>
                         <AlertCircle size={13} color="var(--destructive)" style={{ flexShrink: 0, marginTop: 1 }} />
-                        <span style={{ fontFamily: "var(--font-space-mono), monospace", fontSize: "0.66rem", color: "var(--fg)" }}>{errMsg}</span>
+                        <span style={{ fontFamily: "var(--font-space-mono), monospace", fontSize: "0.66rem", color: "var(--fg)" }}>
+                            {errMsg}{" "}
+                            <a
+                                href={`mailto:swadhinraha81@gmail.com?${new URLSearchParams({
+                                    subject: `Portfolio message from ${form.name}`,
+                                    body: `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`,
+                                }).toString()}`}
+                                style={{ textDecoration: "underline" }}
+                            >Email me directly</a>
+                        </span>
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -1588,7 +1597,6 @@ const DOCK_ITEMS = [
     { id: "resume",     label: "CV",           Icon: ScrollText,   isLink: true,  href: RESUME_URL },
     { id: "terminal",   label: "Terminal",     Icon: TerminalIcon, isLink: false, href: "" },
     { id: "uses",       label: "Skills",       Icon: Cpu,          isLink: false, href: "" },
-    { id: "notes",      label: "Blog",         Icon: SquarePen,    isLink: false, href: "" },
 ];
 
 const SOCIAL_DOCK = [
@@ -1605,8 +1613,8 @@ function Dock({ onToggle }: {
             return {
                 icon: <Ic size={20} strokeWidth={1.75} />,
                 label: d.label,
-                onClick: () =>
-                    d.isLink ? window.open(d.href, "_blank", "noopener,noreferrer") : onToggle(d.id),
+                href: d.isLink ? d.href : undefined,
+                onClick: d.isLink ? undefined : () => onToggle(d.id),
             };
         }),
         { isDivider: true, label: "", icon: null },
